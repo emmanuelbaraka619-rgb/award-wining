@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sony WH-1000XM6 | Silence, Perfected.</title>
+    <meta name="description"
+        content="Experience the Sony WH-1000XM6 — flagship wireless noise cancelling headphones, re‑engineered for a world that never stops." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ─── Reset & Base ─── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #b8d400;
+            /* matched to lime-green frame background */
+            --bg-dark: #9ab000;
+            /* slightly darker for section contrast */
+            --text-hi: rgba(10, 10, 10, 0.92);
+            --text-lo: rgba(10, 10, 10, 0.60);
+            --accent1: #0050FF;
+            --accent2: #00D6FF;
+            --nav-bg: rgba(180, 210, 0, 0.70);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text-hi);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── Scrollbar ─── */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 80, 255, 0.5);
+            border-radius: 2px;
+        }
+
+        /* ═══════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════ */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background 0.5s ease, border-color 0.5s ease, backdrop-filter 0.5s ease;
+        }
+
+        #navbar.scrolled {
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px) saturate(1.5);
+            -webkit-backdrop-filter: blur(20px) saturate(1.5);
+            border-bottom-color: rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-logo {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-hi);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-logo span {
+            font-weight: 400;
+            opacity: 0.6;
+            margin-left: 4px;
+            font-size: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: var(--text-hi);
+            text-decoration: none;
+            opacity: 0.75;
+            transition: opacity 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--accent1);
+            transform: scaleX(0);
+            transition: transform 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .nav-cta {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text-hi);
+            text-decoration: none;
+            padding: 7px 18px;
+            border-radius: 100px;
+            border: 1.5px solid transparent;
+            background: linear-gradient(var(--bg), var(--bg)) padding-box,
+                linear-gradient(135deg, var(--accent1), var(--accent2)) border-box;
+            transition: box-shadow 0.3s, opacity 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            box-shadow: 0 0 20px rgba(0, 80, 255, 0.35);
+            opacity: 0.85;
+        }
+
+        /* ═══════════════════════════════════════
+       CANVAS SCROLLYTELLING SECTION
+    ═══════════════════════════════════════ */
+        #scroll-zone {
+            position: relative;
+            height: 600vh;
+            /* pinned scroll space */
+        }
+
+        #canvas-sticky {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* subtle ambient glow behind product */
+        #canvas-sticky::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0, 80, 255, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ─── Story Beat Overlays ─── */
+        .story-overlay {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+            transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1),
+                transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+            opacity: 0;
+        }
+
+        .story-overlay.visible {
+            opacity: 1;
+        }
+
+        /* HERO — centered */
+        #beat-hero {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -48%);
+            text-align: center;
+            width: min(680px, 90vw);
+        }
+
+        #beat-hero.visible {
+            transform: translate(-50%, -50%);
+        }
+
+        /* ENGINEERING — left */
+        #beat-engineering {
+            top: 50%;
+            left: 5vw;
+            transform: translateY(-44%);
+            width: min(360px, 40vw);
+        }
+
+        #beat-engineering.visible {
+            transform: translateY(-50%);
+        }
+
+        /* NOISE — right */
+        #beat-noise {
+            top: 50%;
+            right: 5vw;
+            transform: translateY(-44%);
+            width: min(360px, 40vw);
+            text-align: right;
+        }
+
+        #beat-noise.visible {
+            transform: translateY(-50%);
+        }
+
+        /* SOUND — left/center */
+        #beat-sound {
+            top: 50%;
+            left: 5vw;
+            transform: translateY(-44%);
+            width: min(400px, 42vw);
+        }
+
+        #beat-sound.visible {
+            transform: translateY(-50%);
+        }
+
+        /* CTA — centered */
+        #beat-cta {
+            bottom: 12vh;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            text-align: center;
+            width: min(600px, 90vw);
+        }
+
+        #beat-cta.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ─── Typography inside beats ─── */
+        .eye-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent1);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .headline-xl {
+            font-size: clamp(36px, 5.5vw, 72px);
+            font-weight: 800;
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+            color: var(--text-hi);
+            margin-bottom: 18px;
+            /* gradient text */
+            background: linear-gradient(160deg, rgba(10, 10, 10, 0.95) 55%, rgba(0, 86, 200, 0.85) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .headline-lg {
+            font-size: clamp(26px, 3.8vw, 52px);
+            font-weight: 800;
+            line-height: 1.06;
+            letter-spacing: -0.03em;
+            color: var(--text-hi);
+            margin-bottom: 14px;
+            background: linear-gradient(160deg, rgba(10, 10, 10, 0.95) 60%, rgba(0, 86, 200, 0.80) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .headline-md {
+            font-size: clamp(18px, 2.5vw, 30px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.025em;
+            color: var(--text-hi);
+            margin-bottom: 12px;
+        }
+
+        .subline {
+            font-size: clamp(14px, 1.5vw, 18px);
+            font-weight: 400;
+            line-height: 1.65;
+            color: var(--text-lo);
+            margin-bottom: 10px;
+        }
+
+        .hero-tagline {
+            font-size: clamp(18px, 2.8vw, 34px);
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            color: rgba(10, 10, 10, 0.60);
+            margin-bottom: 8px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 0;
+        }
+
+        .bullet-list li {
+            font-size: clamp(12px, 1.2vw, 15px);
+            font-weight: 500;
+            color: var(--text-lo);
+            line-height: 1.5;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .bullet-list li::before {
+            content: '—';
+            color: var(--accent1);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* right-aligned bullets */
+        #beat-noise .bullet-list li {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        #beat-noise .bullet-list li::before {
+            margin-left: 0;
+        }
+
+        /* CTA buttons */
+        .cta-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 38px;
+            background: linear-gradient(135deg, var(--accent1) 0%, var(--accent2) 100%);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            border-radius: 100px;
+            text-decoration: none;
+            box-shadow: 0 8px 32px rgba(0, 80, 255, 0.35), 0 0 0 1px rgba(0, 80, 255, 0.3) inset;
+            transition: transform 0.3s, box-shadow 0.3s;
+            pointer-events: all;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 44px rgba(0, 80, 255, 0.5), 0 0 0 1px rgba(0, 214, 255, 0.4) inset;
+        }
+
+        .btn-secondary {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-lo);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            pointer-events: all;
+            border-bottom: 1px solid rgba(0, 80, 255, 0.4);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            color: var(--accent1);
+            border-color: var(--accent1);
+        }
+
+        .micro-copy {
+            font-size: 11px;
+            color: rgba(10, 10, 10, 0.38);
+            letter-spacing: 0.02em;
+            margin-top: 6px;
+        }
+
+        /* scroll indicator */
+        #scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            opacity: 1;
+            transition: opacity 0.5s;
+        }
+
+        #scroll-indicator.hide {
+            opacity: 0;
+        }
+
+        .scroll-text {
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(10, 10, 10, 0.40);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 36px;
+            background: linear-gradient(to bottom, rgba(0, 80, 255, 0.6), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scaleY(0.6);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        /* progress bar */
+        #progress-bar {
+            position: fixed;
+            top: 52px;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            z-index: 999;
+            transition: width 0.05s linear;
+        }
+
+        /* ═══════════════════════════════════════
+       POST-CANVAS SECTIONS
+    ═══════════════════════════════════════ */
+        .section {
+            padding: 150px 48px;
+            max-width: 1200px;
+            margin: 150px auto;
+        }
+
+        .section-full {
+            padding: 120px 48px;
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-full::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(9, 59, 168, 0.05) 0%, transparent 70%);
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* section label */
+        .s-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent1);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .s-headline {
+            font-size: clamp(32px, 5vw, 60px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--text-hi);
+            margin-bottom: 24px;
+            background: linear-gradient(160deg, rgba(10, 10, 10, 0.95) 60%, rgba(0, 86, 200, 0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .s-body {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-lo);
+            max-width: 580px;
+        }
+
+        /* spec/feature cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0px;
+            margin-top: 64px;
+        }
+
+        .card {
+            padding: 32px 28px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 80, 255, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-hi);
+            margin-bottom: 8px;
+        }
+
+        .card-body {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-lo);
+        }
+
+        .card-stat {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--text-hi);
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, var(--accent1), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* specs table */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid rgba(0, 0, 0, 0.10);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 48px;
+        }
+
+        .spec-row {
+            display: contents;
+        }
+
+        .spec-label,
+        .spec-value {
+            padding: 18px 24px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+        }
+
+        .spec-label {
+            font-weight: 500;
+            color: var(--text-lo);
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: var(--text-hi);
+        }
+
+        .spec-row:last-child .spec-label,
+        .spec-row:last-child .spec-value {
+            border-bottom: none;
+        }
+
+        /* divider */
+        .divider {
+            width: 64px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            margin-bottom: 32px;
+            border-radius: 1px;
+        }
+
+        /* two-col layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .two-col {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section,
+            .section-full {
+                padding: 80px 24px;
+            }
+
+            #beat-engineering,
+            #beat-noise,
+            #beat-sound {
+                width: min(280px, 85vw) !important;
+            }
+        }
+
+        /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+        footer {
+            background: rgba(0, 0, 0, 0.08);
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 64px 48px 40px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 800px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .footer-brand {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-hi);
+            letter-spacing: -0.03em;
+        }
+
+        .footer-tagline {
+            font-size: 13px;
+            color: var(--text-lo);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .footer-col-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-hi);
+            margin-bottom: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: var(--text-lo);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-hi);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 0, 0, 0.07);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(10, 10, 10, 0.35);
+        }
+
+        .footer-badge {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--accent1);
+            border: 1px solid rgba(0, 80, 255, 0.3);
+            padding: 4px 12px;
+            border-radius: 100px;
+        }
+
+        /* ─── Animations for sections ─── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* sound wave decorative */
+        .wave-bars {
+            display: flex;
+            gap: 4px;
+            align-items: flex-end;
+            height: 48px;
+            margin-top: 24px;
+        }
+
+        .wave-bar {
+            width: 3px;
+            border-radius: 2px;
+            background: linear-gradient(to top, var(--accent1), var(--accent2));
+            animation: wavePulse 1.4s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(1) {
+            height: 20%;
+            animation-delay: 0s;
+        }
+
+        .wave-bar:nth-child(2) {
+            height: 60%;
+            animation-delay: 0.1s;
+        }
+
+        .wave-bar:nth-child(3) {
+            height: 90%;
+            animation-delay: 0.2s;
+        }
+
+        .wave-bar:nth-child(4) {
+            height: 70%;
+            animation-delay: 0.3s;
+        }
+
+        .wave-bar:nth-child(5) {
+            height: 100%;
+            animation-delay: 0.4s;
+        }
+
+        .wave-bar:nth-child(6) {
+            height: 85%;
+            animation-delay: 0.5s;
+        }
+
+        .wave-bar:nth-child(7) {
+            height: 50%;
+            animation-delay: 0.6s;
+        }
+
+        .wave-bar:nth-child(8) {
+            height: 65%;
+            animation-delay: 0.7s;
+        }
+
+        .wave-bar:nth-child(9) {
+            height: 40%;
+            animation-delay: 0.8s;
+        }
+
+        .wave-bar:nth-child(10) {
+            height: 20%;
+            animation-delay: 0.9s;
+        }
+
+        @keyframes wavePulse {
+
+            0%,
+            100% {
+                transform: scaleY(0.4);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        /* loading overlay */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            transition: opacity 0.6s ease;
+        }
+
+        #loader.done {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--text-hi);
+        }
+
+        .loader-bar-track {
+            width: 200px;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.12);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent1), var(--accent2));
+            border-radius: 1px;
+            transition: width 0.15s linear;
+        }
+
+        .loader-pct {
+            font-size: 12px;
+            color: var(--text-lo);
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── Loader ─── -->
+    <div id="loader">
+        <div class="loader-logo">WH‑1000XM6</div>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loader-fill"></div>
+        </div>
+        <div class="loader-pct" id="loader-pct">Loading… 0%</div>
+    </div>
+
+    <!-- ─── Progress bar ─── -->
+    <div id="progress-bar"></div>
+
+    <!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+    <nav id="navbar" aria-label="Main navigation">
+        <a href="#" class="nav-logo">Sony <span>WH‑1000XM6</span></a>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#noise">Noise Cancelling</a></li>
+            <li><a href="#specs">Specs</a></li>
+            <li><a href="#buy">Buy</a></li>
+        </ul>
+        <a href="#buy" class="nav-cta">Experience WH‑1000XM6</a>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+     SCROLL-LINKED CANVAS ZONE
+══════════════════════════════════════ -->
+    <section id="scroll-zone" id="overview">
+        <div id="canvas-sticky">
+            <canvas id="hero-canvas"></canvas>
+
+            <!-- ── BEAT 1: HERO ── -->
+            <div class="story-overlay" id="beat-hero">
+                <span class="eye-label">Sony Flagship · 2025</span>
+                <h1 class="headline-xl">Sony WH‑1000XM6</h1>
+                <p class="hero-tagline">Silence, perfected.</p>
+                <p class="subline">Flagship wireless noise cancelling,<br>re‑engineered for a world that never stops.
+                </p>
+            </div>
+
+            <!-- ── BEAT 2: ENGINEERING ── -->
+            <div class="story-overlay" id="beat-engineering">
+                <span class="eye-label">Engineering</span>
+                <h2 class="headline-lg">Precision‑engineered<br>for silence.</h2>
+                <div class="divider"></div>
+                <p class="subline">Custom drivers, sealed acoustic chambers, and optimised airflow deliver studio‑grade
+                    clarity.</p>
+                <ul class="bullet-list">
+                    <li>30mm custom neodymium driver units</li>
+                    <li>Sealed acoustic chambers, tuned precisely</li>
+                    <li>All‑day ergonomic comfort, hour after hour</li>
+                </ul>
+            </div>
+
+            <!-- ── BEAT 3: NOISE ── -->
+            <div class="story-overlay" id="beat-noise">
+                <span class="eye-label">Noise Cancelling</span>
+                <h2 class="headline-lg">Adaptive silence,<br>redefined.</h2>
+                <div class="divider" style="margin-left:auto;"></div>
+                <p class="subline">Multi‑microphone array listens in every direction. Real‑time noise analysis adapts
+                    instantly.</p>
+                <ul class="bullet-list">
+                    <li>Multi‑microphone array, every direction</li>
+                    <li>Real‑time AI noise analysis</li>
+                    <li>Planes, trains, and crowds — gone.</li>
+                </ul>
+            </div>
+
+            <!-- ── BEAT 4: SOUND ── -->
+            <div class="story-overlay" id="beat-sound">
+                <span class="eye-label">Sound Quality</span>
+                <h2 class="headline-lg">Immersive,<br>lifelike sound.</h2>
+                <div class="divider"></div>
+                <p class="subline">High‑performance drivers unlock detail, depth, and texture in every track.</p>
+                <p class="subline">AI‑enhanced upscaling restores clarity to compressed audio — so every note feels
+                    alive.</p>
+            </div>
+
+            <!-- ── BEAT 5: CTA ── -->
+            <div class="story-overlay" id="beat-cta">
+                <span class="eye-label">WH‑1000XM6 · Available Now</span>
+                <h2 class="headline-lg">Hear everything.<br>Feel nothing else.</h2>
+                <p class="subline">WH‑1000XM6. Designed for focus, crafted for comfort.</p>
+                <div class="cta-group">
+                    <a href="#buy" class="btn-primary" id="main-cta">Experience WH‑1000XM6</a>
+                    <a href="#specs" class="btn-secondary">See full specs ↓</a>
+                    <p class="micro-copy">Engineered for airports, offices, and everything in between.</p>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div id="scroll-indicator">
+                <span class="scroll-text">Scroll to explore</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     FEATURE CARDS SECTION
+══════════════════════════════════════ -->
+    <section class="section-full" id="technology">
+        <div class="section-inner">
+            <span class="s-label fade-up">Core Technology</span>
+            <h2 class="s-headline fade-up">Built different.<br>Inside out.</h2>
+            <p class="s-body fade-up">Every component of the WH‑1000XM6 has been rethought. From the ground up. For a
+                listening experience that feels less like technology, and more like silence itself.</p>
+
+            <div class="cards-grid">
+                <div class="card fade-up">
+                    <div class="card-icon">🎙</div>
+                    <div class="card-stat">8×</div>
+                    <div class="card-title">Microphone Array</div>
+                    <div class="card-body">Eight precision microphones scan your environment continuously — adapting
+                        noise cancellation in real time for flawless isolation anywhere.</div>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon">🔊</div>
+                    <div class="card-stat">30mm</div>
+                    <div class="card-title">Custom Driver</div>
+                    <div class="card-body">Advanced neodymium driver units are tuned at the molecular level, delivering
+                        deep bass, crystalline highs, and a perfectly balanced midrange.</div>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-stat">40hr</div>
+                    <div class="card-title">Battery Life</div>
+                    <div class="card-body">40 hours of continuous playback with ANC enabled. Just 3 minutes of charging
+                        delivers up to 3 hours of music — for the moments that can't wait.</div>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon">🤖</div>
+                    <div class="card-stat">AI</div>
+                    <div class="card-title">Upscaling Engine</div>
+                    <div class="card-body">The onboard AI processor analyses and upscales compressed audio streams in
+                        real time, restoring presence, texture, and dimensionality to every track.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     NOISE CANCELLING DEEP DIVE
+══════════════════════════════════════ -->
+    <section class="section" id="noise">
+        <div class="two-col">
+            <div>
+                <span class="s-label fade-up">Noise Cancellation</span>
+                <h2 class="s-headline fade-up">The world on<br>your terms.</h2>
+                <div class="divider fade-up"></div>
+                <p class="s-body fade-up">Industry‑leading ANC technology, powered by Sony's HD Noise Cancelling
+                    Processor QN3. It processes sound 32 times faster than its predecessor, analysing ambient noise
+                    across the full frequency spectrum and eliminating it with surgical precision.</p>
+                <p class="s-body fade-up" style="margin-top:16px;">Adaptive Sound Control reads your location and
+                    routine, automatically adjusting noise cancellation to suit your environment — without you ever
+                    pressing a button.</p>
+            </div>
+            <div>
+                <div class="cards-grid" style="grid-template-columns:1fr; margin-top:0;">
+                    <div class="card fade-up">
+                        <div class="card-title">Wind Noise Reduction</div>
+                        <div class="card-body">Dedicated microphone shielding eliminates wind interference, keeping
+                            calls crystal clear even in blustery conditions.</div>
+                    </div>
+                    <div class="card fade-up">
+                        <div class="card-title">Speak-to-Chat</div>
+                        <div class="card-body">The moment you speak, music pauses and transparency mode activates
+                            automatically. Conversation flows naturally — no buttons needed.</div>
+                    </div>
+                    <div class="card fade-up">
+                        <div class="card-title">Ambient Sound Control</div>
+                        <div class="card-body">Dial in exactly how much of the world you want to hear — from complete
+                            isolation to full transparency — with 20 precise levels of control.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     SPECS
+══════════════════════════════════════ -->
+    <section class="section-full" id="specs">
+        <div class="section-inner">
+            <span class="s-label fade-up">Technical Specifications</span>
+            <h2 class="s-headline fade-up">Every detail,<br>accounted for.</h2>
+
+            <div class="specs-grid fade-up">
+                <div class="spec-row">
+                    <div class="spec-label">Driver Unit</div>
+                    <div class="spec-value">30mm, dome type (CCAW voice coil)</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Frequency Response</div>
+                    <div class="spec-value">4–40,000 Hz (LDAC connection)</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Sensitivity</div>
+                    <div class="spec-value">105 dB/mW</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Impedance</div>
+                    <div class="spec-value">48 Ω (1kHz, ANC on) / 16 Ω (ANC off)</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Bluetooth Version</div>
+                    <div class="spec-value">5.3</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Codecs</div>
+                    <div class="spec-value">LDAC, AAC, SBC</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Battery Life (ANC on)</div>
+                    <div class="spec-value">40 hours</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Quick Charge</div>
+                    <div class="spec-value">3 min → 3 hr (USB‑C)</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Weight</div>
+                    <div class="spec-value">250 g</div>
+                </div>
+                <div class="spec-row">
+                    <div class="spec-label">Colors</div>
+                    <div class="spec-value">Midnight Black · Platinum Silver · Forest Green</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     BUY / CTA SECTION
+══════════════════════════════════════ -->
+    <section class="section" id="buy" style="text-align:center;padding-top:160px;padding-bottom:160px;">
+        <span class="s-label fade-up" style="text-align:center;display:block;">Available Now</span>
+        <h2 class="s-headline fade-up" style="max-width:700px;margin:0 auto 24px;">Your silence starts here.</h2>
+        <p class="s-body fade-up" style="margin:0 auto 48px;text-align:center;max-width:480px;">WH‑1000XM6. Flagship
+            wireless noise cancelling, built for the way you live. In three premium finishes. One uncompromising
+            standard.</p>
+        <div class="cta-group fade-up" style="flex-direction:row;justify-content:center;flex-wrap:wrap;gap:16px;">
+            <a href="#" class="btn-primary">Buy Now — WH‑1000XM6</a>
+            <a href="#specs" class="btn-secondary" style="display:flex;align-items:center;">View Specifications</a>
+        </div>
+        <p class="micro-copy fade-up" style="margin-top:24px;">Free shipping · 30‑day returns · 2‑year warranty</p>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">Sony</div>
+                <p class="footer-tagline">WH‑1000XM6<br>Silence, perfected.</p>
+            </div>
+            <div>
+                <div class="footer-col-title">Product</div>
+                <ul class="footer-links">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#technology">Technology</a></li>
+                    <li><a href="#noise">Noise Cancelling</a></li>
+                    <li><a href="#specs">Specs</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Sony</div>
+                <ul class="footer-links">
+                    <li><a href="#">Headphones</a></li>
+                    <li><a href="#">Earbuds</a></li>
+                    <li><a href="#">Speakers</a></li>
+                    <li><a href="#">Cameras</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Support</div>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Warranty</a></li>
+                    <li><a href="#">Manuals</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span class="footer-copy">© 2025 Sony Group Corporation. All rights reserved.</span>
+            <span class="footer-badge">WH‑1000XM6</span>
+        </div>
+    </footer>
+
+    <!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+    <script>
+        /* ─────────────────────────────────────
+           CONFIG
+        ───────────────────────────────────── */
+        const TOTAL_FRAMES = 178;
+        const FRAME_DIR = 'ezgif-8e717161ba40fc6c-png-split/';
+        const FRAME_PREFIX = 'ezgif-frame-';
+        const FRAME_EXT = '.png';
+
+        // Storytelling beat scroll ranges (0–1)
+        const BEATS = {
+            hero: [0.00, 0.14],
+            engineering: [0.14, 0.40],
+            noise: [0.40, 0.65],
+            sound: [0.65, 0.85],
+            cta: [0.85, 1.00],
+        };
+
+        /* ─────────────────────────────────────
+           DOM REFS
+        ───────────────────────────────────── */
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        const loader = document.getElementById('loader');
+        const loaderFill = document.getElementById('loader-fill');
+        const loaderPct = document.getElementById('loader-pct');
+        const navbar = document.getElementById('navbar');
+        const progressBar = document.getElementById('progress-bar');
+        const scrollZone = document.getElementById('scroll-zone');
+        const scrollInd = document.getElementById('scroll-indicator');
+
+        const beats = {
+            hero: document.getElementById('beat-hero'),
+            engineering: document.getElementById('beat-engineering'),
+            noise: document.getElementById('beat-noise'),
+            sound: document.getElementById('beat-sound'),
+            cta: document.getElementById('beat-cta'),
+        };
+
+        /* ─────────────────────────────────────
+           FRAME PRELOADING
+        ───────────────────────────────────── */
+        const images = new Array(TOTAL_FRAMES);
+        let loadedCount = 0;
+
+        function padFrame(n) {
+            return String(n).padStart(3, '0');
+        }
+        function frameSrc(i) {
+            return FRAME_DIR + FRAME_PREFIX + padFrame(i + 1) + FRAME_EXT;
+        }
+
+        function preloadAll() {
+            return new Promise(resolve => {
+                let resolved = false;
+                function onLoad() {
+                    loadedCount++;
+                    const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+                    loaderFill.style.width = pct + '%';
+                    loaderPct.textContent = 'Loading\u2026 ' + pct + '%';
+                    if (loadedCount === TOTAL_FRAMES && !resolved) {
+                        resolved = true;
+                        resolve();
+                    }
+                }
+                for (let i = 0; i < TOTAL_FRAMES; i++) {
+                    const img = new Image();
+                    img.onload = onLoad;
+                    img.onerror = onLoad; // still count errors to avoid hanging
+                    img.src = frameSrc(i);
+                    images[i] = img;
+                }
+            });
+        }
+
+        /* ─────────────────────────────────────
+           CANVAS DRAWING
+        ───────────────────────────────────── */
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            drawFrame(currentFrame);
+        }
+
+        function drawFrame(idx) {
+            const img = images[idx];
+            if (!img || !img.complete || img.naturalWidth === 0) return;
+
+            const cw = canvas.width;
+            const ch = canvas.height;
+            const iw = img.naturalWidth;
+            const ih = img.naturalHeight;
+
+            // background fill matching frame bg
+            ctx.fillStyle = '#b8d400';
+            ctx.fillRect(0, 0, cw, ch);
+
+            // scale to cover while preserving aspect ratio (contain)
+            const scale = Math.min(cw / iw, ch / ih);
+            const dw = iw * scale;
+            const dh = ih * scale;
+            const dx = (cw - dw) / 2;
+            const dy = (ch - dh) / 2;
+
+            ctx.drawImage(img, dx, dy, dw, dh);
+        }
+
+        /* ─────────────────────────────────────
+           SCROLL LOGIC
+        ───────────────────────────────────── */
+        let currentFrame = 0;
+        let raf = null;
+        let targetFrame = 0;
+
+        function getScrollProgress() {
+            const rect = scrollZone.getBoundingClientRect();
+            const total = scrollZone.offsetHeight - window.innerHeight;
+            const scrolled = -rect.top;
+            return Math.max(0, Math.min(1, scrolled / total));
+        }
+
+        function inRange(progress, range) {
+            const [lo, hi] = range;
+            const fade = 0.025; // fade window
+            if (progress < lo - fade || progress > hi + fade) return 0;
+            if (progress < lo) return (progress - (lo - fade)) / fade;
+            if (progress > hi) return 1 - (progress - hi) / fade;
+            return 1;
+        }
+
+        function onScroll() {
+            const progress = getScrollProgress();
+
+            // nav
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+
+            // progress bar
+            progressBar.style.width = (progress * 100) + '%';
+
+            // frame index — smooth lerp target
+            targetFrame = Math.round(progress * (TOTAL_FRAMES - 1));
+
+            // story beats visibility
+            Object.keys(beats).forEach(key => {
+                const opacity = inRange(progress, BEATS[key]);
+                const el = beats[key];
+                el.style.opacity = opacity;
+                el.classList.toggle('visible', opacity > 0.5);
+            });
+
+            // scroll indicator
+            scrollInd.classList.toggle('hide', progress > 0.03);
+
+            if (!raf) raf = requestAnimationFrame(renderLoop);
+        }
+
+        function renderLoop() {
+            raf = null;
+            // ease currentFrame toward target
+            const diff = targetFrame - currentFrame;
+            if (Math.abs(diff) > 0.5) {
+                currentFrame += diff * 0.18;
+                raf = requestAnimationFrame(renderLoop);
+            } else {
+                currentFrame = targetFrame;
+            }
+            drawFrame(Math.round(currentFrame));
+        }
+
+        /* ─────────────────────────────────────
+           INTERSECTION OBSERVER — fade-up
+        ───────────────────────────────────── */
+        const fadeObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in-view');
+                    fadeObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+        /* ─────────────────────────────────────
+           INIT
+        ───────────────────────────────────── */
+        async function init() {
+            resizeCanvas();
+            await preloadAll();
+
+            // draw first frame
+            drawFrame(0);
+
+            // hide loader
+            setTimeout(() => {
+                loader.classList.add('done');
+                setTimeout(() => loader.remove(), 700);
+            }, 400);
+
+            // beat hero visible immediately
+            beats.hero.classList.add('visible');
+            beats.hero.style.opacity = '1';
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        init();
+    </script>
+</body>
+
+</html>
